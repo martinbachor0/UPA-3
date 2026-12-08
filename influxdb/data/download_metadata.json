@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "downloaded_at_utc": "2026-12-08T19:16:34Z",
+  "requested_period_utc": {
+    "from": "2026-11-01T00:00:00Z",
+    "to": "2026-12-01T00:00:00Z"
+  },
+  "actual_period_utc": {
+    "from": "2026-11-01T00:00:00Z",
+    "to": "2026-12-01T00:00:00Z"
+  },
+  "fallback_used": false,
+  "source_endpoints": {
+    "stations": "https://api.golemio.cz/v2/airqualitystations",
+    "component_types": "https://api.golemio.cz/v2/airqualitystations/componenttypes",
+    "history": "https://api.golemio.cz/v2/airqualitystations/history"
+  },
+  "station_count": 17,
+  "component_type_count": 8,
+  "history_record_count": 9252,
+  "pagination": {
+    "limit": 10000,
+    "station_pages": 1,
+    "history_pages": 1
+  }
+}
