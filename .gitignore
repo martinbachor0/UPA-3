@@ -7,3 +7,4 @@ __pycache__/
 .idea/
 *.log
 docker-data/
+neo4j/data/PID_GTFS/stop_times.txt
