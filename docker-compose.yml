@@ -19,5 +19,31 @@ services:
       retries: 5
       start_period: 10s
 
+  cassandra:
+    image: cassandra:5.0
+    restart: unless-stopped
+    environment:
+      CASSANDRA_CLUSTER_NAME: UPA-Local
+      CASSANDRA_DC: dc1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      MAX_HEAP_SIZE: 1G
+      HEAP_NEWSIZE: 256M
+    ports:
+      - "127.0.0.1:9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./cassandra:/workspace/cassandra:ro
+    mem_limit: 2g
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - cqlsh 127.0.0.1 9042 -e 'SELECT release_version FROM system.local' >/dev/null 2>&1
+      interval: 20s
+      timeout: 15s
+      retries: 12
+      start_period: 120s
+
 volumes:
   mongodb_data:
+  cassandra_data:
